@@ -1,4 +1,4 @@
-# Code Reading Guide
+# Code Guide
 
 The main Python files are intentionally written in a **learning-friendly style**.
 Important functions include:
