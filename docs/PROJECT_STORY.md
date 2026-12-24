@@ -1,6 +1,6 @@
 # Why the operations team needed an AI agent
 
-The operations team reviewed product reservation campaigns. To explain a conversion rate, they first had to find the definition in documentation and then ask the data team for the numbers.
+The operations team reviewed product reservation campaigns. They had to look up metric definitions and often submitted tickets to the data team for ad hoc campaign analysis.
 
 [![Operations staff ask the enterprise chatbot about campaign definitions and results.](architecture/01-end-to-end.png)](architecture/01-end-to-end.svg)
 

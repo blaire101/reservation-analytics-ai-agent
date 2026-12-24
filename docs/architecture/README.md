@@ -9,7 +9,7 @@ The ten figures follow the final presentation in page order. Choose PNG for a qu
 | 03 | [Two sample chats](../PROJECT_STORY.md) | [PNG](../architecture/03-sample-chats.png) · [SVG](../architecture/03-sample-chats.svg) |
 | 04 | [How the agent finds a definition](../02_KNOWLEDGE_RAG.md) | [PNG](../architecture/03-llamaindex-faiss.png) · [SVG](../architecture/03-llamaindex-faiss.svg) |
 | 05 | [Selecting an approved query](../03_SQL_ANALYTICS.md) | [PNG](../architecture/04-sql-analytics.png) · [SVG](../architecture/04-sql-analytics.svg) |
-| 06 | [Checking filters](../05_ENTITY_RESOLUTION.md) | [PNG](../architecture/06-filter-checks.png) · [SVG](../architecture/06-filter-checks.svg) |
+| 06 | [Analytics (SQL) — Validating and resolving business entities](../05_ENTITY_RESOLUTION.md) | [PNG](../architecture/06-filter-checks.png) · [SVG](../architecture/06-filter-checks.svg) |
 | 07 | [Linking reservations to orders](../03_SQL_ANALYTICS.md) | [PNG](../architecture/07-reservation-mart.png) · [SVG](../architecture/07-reservation-mart.svg) |
 | 08 | [Verifying the conversion rate](../03_SQL_ANALYTICS.md) | [PNG](../architecture/08-conversion.png) · [SVG](../architecture/08-conversion.svg) |
 | 09 | [Python modules](../06_CODE_WALKTHROUGH.md) | [PNG](../architecture/09-python-modules.png) · [SVG](../architecture/09-python-modules.svg) |
@@ -45,7 +45,7 @@ LlamaIndex retrieves the three closest chunks using FAISS.
 
 The application checks the metric and builds SQL with verified IDs.
 
-## 06 · Checking filters
+## 06 · Analytics (SQL) — Validating and resolving business entities
 
 [![An unknown campaign name can trigger recent suggestions. The user chooses an ID before the metric query runs.](06-filter-checks.png)](06-filter-checks.svg)
 

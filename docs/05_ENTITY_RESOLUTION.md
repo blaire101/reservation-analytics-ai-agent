@@ -1,4 +1,4 @@
-# How the agent checks filters
+# Analytics (SQL) — Validating and resolving business entities
 
 [![An unknown campaign name can trigger recent suggestions. Multiple matches require clarification.](architecture/06-filter-checks.png)](architecture/06-filter-checks.svg)
 

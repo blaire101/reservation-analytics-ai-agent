@@ -9,7 +9,7 @@ Start with the [business problem](docs/PROJECT_STORY.md). Then compare the two s
 | 03 | [Two sample chats](docs/PROJECT_STORY.md) | [PNG](docs/architecture/03-sample-chats.png) · [SVG](docs/architecture/03-sample-chats.svg) |
 | 04 | [How the agent finds a definition](docs/02_KNOWLEDGE_RAG.md) | [PNG](docs/architecture/03-llamaindex-faiss.png) · [SVG](docs/architecture/03-llamaindex-faiss.svg) |
 | 05 | [Selecting an approved query](docs/03_SQL_ANALYTICS.md) | [PNG](docs/architecture/04-sql-analytics.png) · [SVG](docs/architecture/04-sql-analytics.svg) |
-| 06 | [Checking filters](docs/05_ENTITY_RESOLUTION.md) | [PNG](docs/architecture/06-filter-checks.png) · [SVG](docs/architecture/06-filter-checks.svg) |
+| 06 | [Analytics (SQL) — Validating and resolving business entities](docs/05_ENTITY_RESOLUTION.md) | [PNG](docs/architecture/06-filter-checks.png) · [SVG](docs/architecture/06-filter-checks.svg) |
 | 07 | [Linking reservations to orders](docs/03_SQL_ANALYTICS.md) | [PNG](docs/architecture/07-reservation-mart.png) · [SVG](docs/architecture/07-reservation-mart.svg) |
 | 08 | [Verifying the conversion rate](docs/03_SQL_ANALYTICS.md) | [PNG](docs/architecture/08-conversion.png) · [SVG](docs/architecture/08-conversion.svg) |
 | 09 | [Python modules](docs/06_CODE_WALKTHROUGH.md) | [PNG](docs/architecture/09-python-modules.png) · [SVG](docs/architecture/09-python-modules.svg) |

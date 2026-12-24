@@ -1,6 +1,6 @@
 # AI agent for reservation analytics
 
-When reviewing a product launch, the operations team had to look up metric definitions and ask the data team for campaign results. The AI agent lets them ask both questions in natural language through the enterprise chatbot.
+The operations team reviewed product reservation campaigns. They had to look up metric definitions and often submitted tickets to the data team for ad hoc campaign analysis. The AI agent lets them get definitions and results directly through the enterprise chatbot.
 
 [![Operations staff ask the enterprise chatbot about campaign definitions and results.](docs/architecture/01-end-to-end.png)](docs/architecture/01-end-to-end.svg)
 
