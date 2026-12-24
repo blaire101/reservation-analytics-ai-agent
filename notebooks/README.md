@@ -1,4 +1,6 @@
-# Learning Notebooks
+# Learning notebooks
+
+[Follow the ten presentation pages](../START_HERE.md) or use the exercises below. The notebooks use the [local demo data](../README.md#check-the-numbers).
 
 Run these notebooks in order. They deliberately expose one concept at a time.
 
@@ -13,7 +15,7 @@ Run these notebooks in order. They deliberately expose one concept at a time.
 Notebook dictionaries and lists are printed with `json.dumps(..., indent=2, ensure_ascii=False)` so structured results are easy to read.
 
 
-# Reservation Analytics AI Agent — Notebook Learning Center
+## Learning tracks
 
 This folder contains two complementary learning tracks:
 
@@ -224,4 +226,3 @@ The goal is:
 A concise answer to memorize:
 
 > I use LangChain selectively rather than making it the entire application framework. LangChain's ChatOpenAI integration handles structured extraction, LangGraph handles stateful workflow orchestration, and LlamaIndex with FAISS handles the knowledge RAG layer. This keeps responsibilities explicit and prevents the LLM from directly controlling analytics SQL.
-

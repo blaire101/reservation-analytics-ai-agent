@@ -1,11 +1,15 @@
-# Serving and Data Backends
+# Query backend adapters
 
-FastAPI serves the agent. `QueryBackend` keeps SQLite, remote query backend, and SQL Gateway separate from agent logic.
+The query engine on [page 10](../04_SERVING_BACKENDS.md) can use different adapters. Entity resolution and analytics both call `backend.execute(sql)`.
 
-```text
-config/local.env     → SQLite
-config/aws.env       → remote query backend
-config/internal.env  → SQL Gateway
-```
+| Configuration | Adapter | Use |
+|---|---|---|
+| `config/local.env` | SQLite | Rebuild the local tables from sample CSV files. |
+| `config/aws.env` | Athena | Submit SQL to the configured AWS workgroup. |
+| `config/internal.env` | SQL Gateway | Send SQL to a configured internal endpoint. |
 
-Changing backend configuration does not change LangGraph, RAG, or analytics metric logic. Secrets are loaded from the root `.env` file.
+[Backend factory](../../app/analytics/query/backend.py) · [Configuration](../../config/README.md)
+
+The following supplemental diagram expands the query engine from the deployment.
+
+[![Backend adapters](05-data-backends.png)](05-data-backends.svg)

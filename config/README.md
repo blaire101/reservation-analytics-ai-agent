@@ -7,7 +7,7 @@ The project keeps environment behavior separate from secrets.
 | File | Purpose |
 |---|---|
 | `local.env` | Default SQLite learning mode |
-| `aws.env` | remote query backend |
+| `aws.env` | AWS Athena |
 | `internal.env` | Internal SQL Gateway backend |
 
 ## Common Keys
@@ -19,7 +19,6 @@ KNOWLEDGE_DIR
 DATA_REGION
 DATA_CLUSTER
 DATA_DATABASE
-LLM_ENABLED
 OPENAI_MODEL
 OPENAI_EMBEDDING_MODEL
 ```
@@ -28,7 +27,7 @@ Backend-specific keys:
 
 ```text
 SQLite:      SQLITE_PATH
-Remote query backend: provider-specific settings
+Athena: ATHENA_WORKGROUP, ATHENA_OUTPUT_LOCATION
 SQL Gateway: SQL_GATEWAY_ENDPOINT
 ```
 
@@ -39,7 +38,7 @@ Do not place real secrets in `config/*.env`.
 Create a root `.env` file from `.env.example`:
 
 ```bash
-cp .env.example .env
+test -f .env || cp .env.example .env
 ```
 
 Typical secrets:
@@ -68,8 +67,6 @@ DATA_CLUSTER=eu-prod
 SQL_GATEWAY_ENDPOINT=https://sql-gateway-eu.example.internal/query
 ```
 
-## Multilingual Entity Resolution
+## Entity names
 
-Cross-language semantic matching (for example `德国` → governed candidate `DE — Germany`) requires `OPENAI_API_KEY configured` and a runtime `OPENAI_API_KEY`.
-
-The resolver still remains controlled: it first loads candidates from `dim_site_df`, `dim_product_df`, or `dim_campaign_df`, and the LLM may only select IDs from that candidate set. Offline/local fallback uses conservative lexical matching and asks for clarification instead of guessing when it cannot safely resolve an entity.
+The [dimension repository](../app/analytics/resolution/repository.py) checks IDs and looks up names using SQL. Use a stored name such as Germany or a stable code such as DE. If several candidates match, retry with one ID. See [filter checks](../docs/05_ENTITY_RESOLUTION.md).

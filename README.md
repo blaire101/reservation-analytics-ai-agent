@@ -1,295 +1,65 @@
-# Reservation Analytics AI Agent
+# AI agent for reservation analytics
 
-> A natural-language knowledge and analytics layer built on a trusted Reservation Data Mart.
+When reviewing a product launch, the operations team had to look up metric definitions and ask the data team for campaign results. The AI agent lets them ask both questions in natural language through the enterprise chatbot.
 
-- **LangGraph** routes each request to the Knowledge or Analytics path.
-- **LlamaIndex + FAISS** provide RAG for business definitions, metric rules, and Data Mart knowledge.
-- **Structured Output** converts the user question into a typed business plan.
-- **Entity Resolution** validates stable IDs directly and resolves natural-language names only when needed.
-- **Controlled SQL** returns trusted aggregate metrics or detail records from the Reservation Data Mart.
-- **FastAPI + Docker** serve and package the application.
-- **SQLite** supports local demos; remote query backends can be added through the QueryBackend interface.
+[![Operations staff ask the enterprise chatbot about campaign definitions and results.](docs/architecture/01-end-to-end.png)](docs/architecture/01-end-to-end.svg)
 
-### Mental Model
+[Start here](START_HERE.md) · [All ten diagrams](docs/architecture/README.md) · [Code walkthrough](docs/06_CODE_WALKTHROUGH.md) · [Run locally](#run-locally)
 
-```text
-LangGraph routes the request.
-RAG explains knowledge.
-Analytics returns trusted numbers.
-The LLM understands intent; application code controls SQL.
-```
+## Two questions from the same campaign review
 
-![Core Flow](docs/architecture/01-core-flow-final.png)
+| Question | How the agent answers |
+|---|---|
+| How do we define conversion? | **Knowledge.** Retrieve the definition from the Markdown knowledge base. A qualifying order follows the reservation and falls within the campaign’s launch window. |
+| What was the Mi Phone 17 conversion rate in Germany for CMP001? | **Analytics.** Check the filters, resolve names to IDs and run approved SQL. In the presentation, 183 of 1,248 people who reserved placed a qualifying order, giving **14.66%**. |
 
-## Core Flow
+## From question to answer
 
-```text
-User Question
-    ↓
-LLM Structured Business Plan
-    ↓
-LangGraph Router
-   ↙                 ↘
-Knowledge RAG       Analytics
-                        ↓
-              Validate / Resolve
-              ID → exact validation
-              Name → resolve if needed
-                        ↓
-                 Controlled SQL
-                        ↓
-                   QueryBackend
-                        ↓
-              Reservation Data Mart
-                        ↓
-                      Answer
-```
+[![The extraction node identifies intent, metric and filters. LangGraph selects RAG or analytics.](docs/architecture/02-core-ai.png)](docs/architecture/02-core-ai.svg)
 
-## RAG Flow
+FastAPI accepts a question at `POST /ask`. The language model extracts the intent, metric and filters into a Pydantic model. LangGraph routes the request by intent.
 
-```text
-Knowledge .md Files
-        ↓
-ingestion
-Load files as LlamaIndex Document objects
-        ↓
-embeddings
-Convert text chunks into numeric vectors
-        ↓
-vectorstore
-Store vectors in FAISS IndexFlatL2
-        ↓
-retrieval
-Embed the user query and retrieve Top-K relevant chunks
-        ↓
-service.py
-Give retrieved context + question to the LLM
-        ↓
-Grounded Knowledge Answer
-```
+- **[Knowledge retrieval](docs/02_KNOWLEDGE_RAG.md)** uses LlamaIndex and FAISS to retrieve three relevant chunks. The language model uses those chunks to explain the rule.
+- **[Analytics](docs/03_SQL_ANALYTICS.md)** verifies supplied IDs and looks up names in dimension tables. If several campaigns match, the user chooses an ID. For an unknown campaign name, the agent can suggest recent campaigns for the same product and market. Application code selects the SQL and Python calculates conversion from distinct counts.
 
-### RAG Components
+## Check the numbers
 
-```text
-rag/
-├── ingestion/      Load knowledge files
-├── embeddings/     Convert text into vectors
-├── vectorstore/    Store/search vectors with FAISS
-├── retrieval/      Retrieve Top-K chunks and build the query engine
-└── service.py      Provide the final RAG answer interface
-```
+The final presentation uses illustrative data. The repository ships a smaller SQLite example with different names and dates. Both use `CMP001`, `P001` and `DE`.
 
-### RAG Mental Model
+| Source | Campaign and product | Reserved | Ordered | Conversion |
+|---|---|---:|---:|---:|
+| Slide 8, five example rows | April Fan Festival · Mi Phone 17 | 2 | 1 | 50.00% |
+| Slides 3 and 8, full example | April Fan Festival · Mi Phone 17 | 1,248 | 183 | 14.66% |
+| [Local CSV data](sample_data/) | Mi 17 Launch · Phone Mi 17 Pro | 8 | 5 | 62.50% |
 
-```text
-File
-  ↓
-Document object
-  ↓
-Chunks
-  ↓
-Embeddings
-  ↓
-FAISS
+The [warehouse design](docs/03_SQL_ANALYTICS.md) uses one row per user, campaign, product and site in each daily snapshot. The local data represents the site with `fcountry_code`. Use the same snapshot and filters when comparing results.
 
-User Question
-  ↓
-Query Embedding
-  ↓
-Top-K Similar Chunks
-  ↓
-LLM + Retrieved Context
-  ↓
-Answer
-```
+## Run locally
 
-## Analytics Flow
-
-```text
-Structured Business Plan
-        ↓
-validation
-Check that enough business context exists
-        ↓
-resolution
-Stable ID → exact validation
-Natural-language name → governed lookup
-        ↓
-metrics
-Choose an allowlisted business metric
-        ↓
-query
-Build and execute controlled SQL
-        ↓
-QueryBackend
-SQLite / remote query backend / SQL Gateway
-        ↓
-Reservation Data Mart
-        ↓
-service.py
-Return trusted business results
-```
-
-### Analytics Components
-
-```text
-analytics/
-├── models/         Structured requests, contexts, and results
-├── validation/     Check required business context
-├── resolution/     Convert names to governed IDs / validate stable IDs
-├── metrics/        Allowlisted metric definitions and SQL builders
-├── query/          QueryBackend abstraction and implementations
-└── service.py      Execute the selected trusted metric
-```
-
-## Application Structure
-
-```text
-app/
-├── rag/            Knowledge retrieval
-├── analytics/      Trusted business analytics
-├── graph/          LangGraph orchestration
-├── api/            FastAPI interface
-├── llm/            Shared structured-output LLM client
-├── settings.py     Runtime configuration
-└── main.py         Application entry point
-```
-
-## Read the Code in This Order
-
-```text
-1. app/graph/workflow.py
-   Understand the full route first.
-
-2. app/graph/nodes/extract.py
-   See how the LLM creates the structured business plan.
-
-3. app/rag/service.py
-   See the knowledge path entry point.
-
-4. app/rag/ingestion/loader.py
-   File → Document objects.
-
-5. app/rag/embeddings/embedder.py
-   Text → vectors.
-
-6. app/rag/vectorstore/faiss_store.py
-   Vectors → FAISS IndexFlatL2.
-
-7. app/rag/retrieval/retriever.py
-   Top-K retrieval → grounded LLM answer.
-
-8. app/analytics/resolution/service.py
-   Stable IDs vs natural-language names.
-
-9. app/analytics/metrics/reservation.py
-   Controlled metric SQL.
-
-10. app/analytics/service.py
-    Execute SQL and return trusted results.
-```
-
-## Key Design Rules
-
-```text
-Stable ID supplied
-    → validate directly
-    → do not ask the LLM to resolve it again
-
-Natural-language name supplied
-    → lookup governed candidates
-    → resolve only when needed
-
-Knowledge question
-    → RAG
-
-Business-number question
-    → controlled SQL
-
-LLM
-    → understands intent
-    → does NOT generate the final analytics SQL
-```
-
-## Example Walkthroughs
-
-### Example 1 - Knowledge Question
-
-```text
-User: "What does reserved_users mean?"
-        ↓
-Structured Business Plan: route = knowledge
-        ↓
-LangGraph → Knowledge RAG
-        ↓
-Top-K chunks from metric knowledge
-        ↓
-LLM grounded answer
-```
-
-### Example 2 - Analytics Question
-
-```text
-User: "For campaign CMP001 in Germany, how many users reserved Phone Mi 17 Pro?"
-        ↓
-Structured Business Plan
-metric = reserved_users
-campaign_id = CMP001
-country = Germany
-product = Phone Mi 17 Pro
-        ↓
-CMP001 → exact validation
-Germany / Phone Mi 17 Pro → governed name resolution
-        ↓
-Allowlisted reserved_users SQL
-        ↓
-Reservation Data Mart
-        ↓
-Answer: 8 reserved users
-```
-
-## Data Model
-
-```text
-dm_reservation_subject_df
-Grain: User × Campaign × Product × Country
-```
-
-Dimensions: `dim_campaign_df`, `dim_product_df`, `dim_category_df`, `dim_site_df`.
-
-Detail responses expose `fuser_id_hash`, not raw `fuser_id`.
-
-
-## Production Design & Safety Boundaries
-
-![Production Design](docs/architecture/06-production-design-icons.png)
-
-```text
-FastAPI Service
-      ↓
-Docker Image
-      ↓
-Kubernetes Runtime
-      ↓
-Controlled Query Layer
-      ↓
-Reservation Data Mart
-```
-
-Safety boundaries: governed IDs, allowlisted controlled SQL, configuration/secrets outside application code, monitoring, and privacy-safe detail output.
-
-## Local Run
+Use Python 3.10 or later. From the repository root, create an environment and install the dependencies.
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-pytest -q
-uvicorn app.main:app --reload
+python -m pip install -r requirements.txt
+python -m pytest -q
+test -f .env || cp .env.example .env
 ```
 
-## Learning-Friendly Code Comments
+Set `OPENAI_API_KEY` in your local `.env` for question extraction and RAG. Start the API with `python -m uvicorn app.main:app --reload`. In another terminal, try the local example.
 
-The main Python modules contain detailed docstrings and inline comments so the code can be read as an learning guide. For the fastest walkthrough, use [`docs/07_CODE_READING_GUIDE.md`](docs/07_CODE_READING_GUIDE.md).
+```bash
+curl http://127.0.0.1:8000/health
+curl -X POST http://127.0.0.1:8000/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"What was the conversion rate for CMP001, product P001, in Germany?"}'
+```
 
+The SQLite adapter rebuilds demo tables from [sample_data](sample_data/) on initialization. Use a dedicated demo database. The health endpoint does not exercise the model or database.
+
+## Explore the implementation
+
+- [Python modules](docs/06_CODE_WALKTHROUGH.md) and [reading guide](docs/07_CODE_READING_GUIDE.md)
+- [Filter checks and ambiguous names](docs/05_ENTITY_RESOLUTION.md)
+- [FastAPI, query backends and Kubernetes deployment](docs/04_SERVING_BACKENDS.md)
+- [Configuration](config/README.md) and [learning notebooks](notebooks/README.md)

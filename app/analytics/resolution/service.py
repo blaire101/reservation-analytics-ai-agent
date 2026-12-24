@@ -89,6 +89,23 @@ class BusinessResolver:
     @staticmethod
     def _stop(query, entity: str, status: str, candidates):
         """Convert resolver failure/ambiguity into one consistent result object."""
+        if status == 'suggested':
+            options = '\n'.join(
+                f'{i}. {item.name} ({item.description}, {item.entity_id})'
+                for i, item in enumerate(candidates, 1)
+            )
+            return ResolutionResult(
+                status='clarification',
+                query=query,
+                candidates=candidates,
+                message=(
+                    "I couldn’t find that campaign. Did you mean one of these "
+                    "campaigns from the past three months?\n"
+                    f"{options}\nPlease repeat your question with the campaign ID, "
+                    f"product {query.product_id} and market {query.country_code}."
+                ),
+            )
+
         if status == 'ambiguous':
             choices = ', '.join(
                 f'{candidate.entity_id} ({candidate.name})'

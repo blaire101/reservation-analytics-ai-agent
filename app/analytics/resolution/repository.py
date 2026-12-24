@@ -7,6 +7,9 @@ candidate entities for natural-language names.
 
 from __future__ import annotations
 
+from calendar import monthrange
+from datetime import date, datetime, timezone
+
 from app.analytics.models.context import CampaignContext, EntityCandidate
 from app.analytics.models.request import ReservationQuery
 from app.analytics.query.backend import QueryBackend
@@ -142,6 +145,33 @@ class DimensionRepository:
                 context.product_name = product.name
 
         return context
+
+    def recent_campaigns(self, product_id: str, country_code: str) -> list[EntityCandidate]:
+        """Suggest recent starts for one verified product and market, newest first."""
+        end = datetime.now(timezone.utc).date()
+        if self.backend.name == 'sqlite':
+            # The bundled demo is a frozen daily snapshot.
+            rows = self.backend.execute('SELECT MAX(fdate) AS snapshot FROM dim_campaign_df')
+            if not rows or not rows[0]['snapshot']:
+                return []
+            end = date.fromisoformat(rows[0]['snapshot'])
+
+        year, month_index = divmod(end.year * 12 + end.month - 4, 12)
+        month = month_index + 1
+        start = date(year, month, min(end.day, monthrange(year, month)[1]))
+        sql = f"""
+            SELECT fcampaign_id AS entity_id, fcampaign_name AS name,
+                   MAX(substr(fstart_time, 1, 10)) AS description
+            FROM dim_campaign_df
+            WHERE fproduct_id = {sql_string(product_id)}
+              AND fcountry_code = {sql_string(country_code)}
+              AND substr(fstart_time, 1, 10) BETWEEN {sql_string(start.isoformat())}
+                                              AND {sql_string(end.isoformat())}
+            GROUP BY fcampaign_id, fcampaign_name
+            ORDER BY description DESC, entity_id
+            LIMIT 8
+        """.strip()
+        return [EntityCandidate(**row) for row in self.backend.execute(sql)]
 
     def campaigns_by_context(self, query: ReservationQuery) -> list[EntityCandidate]:
         """Search campaign candidates using the available structured context.

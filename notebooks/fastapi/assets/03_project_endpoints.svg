@@ -12,7 +12,7 @@
 <text x="60" y="100" font-family="Arial, sans-serif" font-size="17" fill="#5f6d80">The HTTP layer stays thin and delegates business logic to the ReservationAgent.</text>
 <g filter="url(#shadow)">
 <rect x="70" y="200" width="250" height="110" rx="16" fill="#ffffff" stroke="#1f5ca8" stroke-width="2"/>
-<text x="195.0" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#0b1736">Client / Feishu</text>
+<text x="195.0" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#0b1736">Enterprise chatbot</text>
 <text x="195.0" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#5f6d80">question</text>
 </g><g filter="url(#shadow)">
 <rect x="420" y="200" width="250" height="110" rx="16" fill="#ffffff" stroke="#16805b" stroke-width="2"/>

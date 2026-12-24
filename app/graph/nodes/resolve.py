@@ -12,7 +12,7 @@ def run(resolver, state):
 
     Returns:
         - ``resolved`` with ``resolved_context`` when one valid context exists.
-        - ``clarification`` with candidates when a name is ambiguous.
+        - ``clarification`` with candidates for ambiguous names or recent campaign suggestions.
         - ``not_found`` when no governed entity matches.
     """
     query = ReservationQuery(**state['query'])

@@ -1,6 +1,8 @@
 # Application structure
 
-The code is split for code readability, while each module stays intentionally small.
+[![Follow POST /ask through the extraction node to either service.](../docs/architecture/09-python-modules.png)](../docs/architecture/09-python-modules.svg)
+
+The [code walkthrough](../docs/06_CODE_WALKTHROUGH.md) follows a question from FastAPI to its answer.
 
 ```text
 app/
@@ -17,6 +19,6 @@ app/
 
 - LLM: understands the user's intent and produces a typed **business plan**.
 - Stable ID (`CMP001`, `P001`, `DE`): **exact validation**, no semantic search.
-- Natural-language name (`Mi 17 Pro`, `Germany`): resolve only when needed.
+- Natural-language name (`Germany`): resolve only when needed.
 - Application code: owns the allowlisted metrics and controlled SQL.
 - Ambiguous request: return candidate IDs and ask the user to retry; no session-resume loop in this simple demo.

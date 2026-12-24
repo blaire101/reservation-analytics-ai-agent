@@ -43,4 +43,10 @@ def resolve_campaign(query: ReservationQuery, repo: DimensionRepository):
 
     if matches:
         return ('ambiguous', None, matches)
+
+    # Alternatives never count as a match, even when there is just one.
+    if query.campaign_name and query.product_id and query.country_code:
+        alternatives = repo.recent_campaigns(query.product_id, query.country_code)
+        if alternatives:
+            return ('suggested', None, alternatives)
     return ('not_found', None, [])

@@ -1,72 +1,18 @@
-# Start Here
+# Start here
 
-Use the materials in this order.
+Start with the [business problem](docs/PROJECT_STORY.md). Then compare the two sample questions on page 3. One asks for a definition and the other asks for a number.
 
-## 1. README.md - Understand the Project
-Read these sections first:
+| Page | Topic | Diagram |
+|---|---|---|
+| 01 | [AI agent for reservation analytics](docs/PROJECT_STORY.md) | [PNG](docs/architecture/01-end-to-end.png) · [SVG](docs/architecture/01-end-to-end.svg) |
+| 02 | [How LangGraph routes questions](docs/01_CORE_AI.md) | [PNG](docs/architecture/02-core-ai.png) · [SVG](docs/architecture/02-core-ai.svg) |
+| 03 | [Two sample chats](docs/PROJECT_STORY.md) | [PNG](docs/architecture/03-sample-chats.png) · [SVG](docs/architecture/03-sample-chats.svg) |
+| 04 | [How the agent finds a definition](docs/02_KNOWLEDGE_RAG.md) | [PNG](docs/architecture/03-llamaindex-faiss.png) · [SVG](docs/architecture/03-llamaindex-faiss.svg) |
+| 05 | [Selecting an approved query](docs/03_SQL_ANALYTICS.md) | [PNG](docs/architecture/04-sql-analytics.png) · [SVG](docs/architecture/04-sql-analytics.svg) |
+| 06 | [Checking filters](docs/05_ENTITY_RESOLUTION.md) | [PNG](docs/architecture/06-filter-checks.png) · [SVG](docs/architecture/06-filter-checks.svg) |
+| 07 | [Linking reservations to orders](docs/03_SQL_ANALYTICS.md) | [PNG](docs/architecture/07-reservation-mart.png) · [SVG](docs/architecture/07-reservation-mart.svg) |
+| 08 | [Verifying the conversion rate](docs/03_SQL_ANALYTICS.md) | [PNG](docs/architecture/08-conversion.png) · [SVG](docs/architecture/08-conversion.svg) |
+| 09 | [Python modules](docs/06_CODE_WALKTHROUGH.md) | [PNG](docs/architecture/09-python-modules.png) · [SVG](docs/architecture/09-python-modules.svg) |
+| 10 | [Kubernetes deployment](docs/04_SERVING_BACKENDS.md) | [PNG](docs/architecture/06-production-design-icons.png) · [SVG](docs/architecture/06-production-design-icons.svg) |
 
-```text
-Core Flow
-    ↓
-RAG Flow
-    ↓
-Analytics Flow
-    ↓
-Application Structure
-    ↓
-Example Walkthroughs
-```
-
-Goal: understand the complete system in 10 minutes.
-
-## 2. presentation/reservation_ai_learning_final.html - Learn the Details
-The HTML guide uses the same vocabulary as the README and code.
-
-Tabs:
-
-```text
-Overview
-Data Mart
-RAG
-Analytics
-Examples
-Code Structure
-Production
-Quick Review
-```
-
-Goal: understand unfamiliar terms such as Document objects, embeddings, 1536 dimensions, IndexFlatL2, Top-K, entity resolution, and controlled SQL.
-
-## 3. presentation/reservation_analytics_ai_agent_8slides_clear_final.pptx - Practice the Project Story
-Slides:
-
-```text
-1. Business Problem & Goal
-2. Trusted Reservation Data Mart
-3. Core Flow
-4. RAG Flow
-5. Analytics Flow
-6. Example Walkthroughs
-7. Application Structure
-8. Production Design & Safety Boundaries
-```
-
-Speaker notes are embedded in every slide. A separate copy is also available in `presentation/speaker_notes_final.md`.
-
-## 4. Read the Code
-
-```text
-1. app/graph/workflow.py
-2. app/graph/nodes/extract.py
-3. app/rag/service.py
-4. app/rag/*
-5. app/analytics/resolution/
-6. app/analytics/metrics/
-7. app/analytics/service.py
-```
-
-Every application module, class, and function contains a docstring.
-
-## One Sentence to Remember
-
-> LangGraph routes the request. RAG answers knowledge questions. Analytics returns trusted business numbers through controlled SQL.
+For a hands-on check, [run the SQLite example](README.md#run-locally). Use the [comparison table](README.md#check-the-numbers) to distinguish the local result from the presentation example.

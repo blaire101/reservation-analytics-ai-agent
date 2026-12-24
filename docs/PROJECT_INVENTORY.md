@@ -14,4 +14,5 @@ Business assets:
 - `sample_data/` — deterministic demo data
 - `local_data/` — SQLite demo database
 - `notebooks/` — learning / walkthrough notebooks
-- `presentation/` — synced HTML and PowerPoint
+- [Architecture diagrams](architecture/README.md) — all ten pages of the final presentation in PNG and SVG
+- [Start here](../START_HERE.md) — page-by-page reading order

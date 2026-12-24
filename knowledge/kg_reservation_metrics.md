@@ -1,187 +1,37 @@
-# Knowledge — Reservation Metrics
+# Reservation metrics
 
-This document defines the main business terms and metrics used by the Reservation Analytics AI Agent.
+## What counts as a reservation?
 
-## 1. Reservation
+A reservation records a user's intent to buy a product during a campaign. Each daily snapshot in `dm_reservation_subject_df` has one row per user, campaign, product and site. The demo represents the site with `fcountry_code`.
 
-A reservation means a user expressed purchase intent for a product within a specific campaign and country/site.
+## What counts as an order?
 
-The analytics context is:
+A qualifying order matches the same user, product and site. It must follow the reservation and fall within the campaign’s launch window. The upstream warehouse uses a Spark SQL time-window join to set the order flag. An order outside that window does not count toward conversion.
 
-```text
-User × Campaign × Product × Country
-```
+## How are users counted?
 
----
+Use the same snapshot, campaign, product scope and market for each count. Count each person once per metric, even if that person placed multiple qualifying orders.
 
-## 2. Reserved User
+| Metric | Definition | Mart field |
+|---|---|---|
+| `reserved_users` | Distinct users who reserved | `freserve_flag = 1` |
+| `ordered_users` | Distinct reserved users who placed a qualifying order | `forder_flag = 1` |
+| `reserved_not_ordered` | Distinct users who reserved but did not place a qualifying order | `ftag_reserved_not_paid = 1` |
 
-A **Reserved User** is a user with:
+The legacy field name `ftag_reserved_not_paid` means reserved without a qualifying order. It does not independently measure payment status.
 
-```text
-freserve_flag = 1
-```
+## How is reservation-to-order conversion calculated?
 
-Typical metric:
+Divide the number of distinct reserved users who placed a qualifying order by the number of distinct reserved users. Multiply by 100 to express the result as a percentage.
 
-```text
-COUNT(DISTINCT fuser_id)
-```
+The presentation illustrates the formula with 183 converted users out of 1,248 reserved users, or 14.66%. These are illustrative figures. For a campaign result, query the data mart.
 
----
+If nobody reserved, the rate is undefined. The reference SQL returns NULL. The Python service displays 0.00% for this case.
 
-## 3. Ordered User
+## How are campaign filters checked?
 
-An **Ordered User** is a reserved user who later placed an order:
+Validate stable IDs directly. Look up country and product names when provided, then identify a single campaign. If there is insufficient context, ask for details. If multiple candidates match, ask the user to select one ID. If a campaign name has no match, suggest campaigns that started in the past three months for the same verified product and market. The user must confirm an ID in a new request before the metric query runs. If no alternatives exist or an explicit ID is invalid, report that the lookup failed and stop.
 
-```text
-freserve_flag = 1
-AND
-forder_flag = 1
-```
+## Which results can the agent return?
 
-Typical metric:
-
-```text
-COUNT(DISTINCT fuser_id)
-```
-
----
-
-## 4. Reserved but Not Ordered
-
-A **Reserved-but-not-ordered User** reserved during the campaign but did not later place an order.
-
-Business condition:
-
-```text
-freserve_flag = 1
-AND
-forder_flag = 0
-```
-
-The Data Mart also provides:
-
-```text
-ftag_reserved_not_paid = 1
-```
-
-In this project, the business meaning of this field is **reserved but not ordered**.
-
----
-
-## 5. Reservation-to-Order Conversion Rate
-
-Formula:
-
-```text
-Ordered Users / Reserved Users
-```
-
-Example:
-
-```text
-Reserved Users = 100
-Ordered Users  = 62
-
-Conversion Rate = 62 / 100 = 62%
-```
-
-The denominator must be reserved users in the same Campaign + Product + Country context.
-
----
-
-## 6. Campaign Context
-
-Natural-language analytics questions should resolve to an unambiguous:
-
-```text
-Campaign + Product + Country
-```
-
-before analytics SQL runs.
-
-Example:
-
-```text
-Phone Mi 17 Pro
-+ Germany
-+ August launch
-```
-
-may resolve to:
-
-```text
-fcampaign_id  = CMP001
-fproduct_id   = P001
-fcountry_code = DE
-```
-
-If no matching context exists, return not found.
-
-If multiple contexts match, ask for clarification instead of guessing.
-
----
-
-## 7. Aggregate and Detail Queries
-
-The analytics path supports both:
-
-```text
-Aggregate metrics
-+
-Detail records
-```
-
-Examples of aggregate questions:
-
-```text
-How many users reserved?
-How many users ordered?
-What is the conversion rate?
-```
-
-Example of a detail question:
-
-```text
-Show the users who reserved but did not order.
-```
-
-For detail-level results:
-
-```text
-fuser_id_hash
-```
-
-may be returned.
-
-Raw:
-
-```text
-fuser_id
-```
-
-must not be exposed in the agent response.
-
----
-
-## 8. Data Source
-
-Business metrics and detail records are queried from:
-
-```text
-dm_reservation_subject_df
-```
-
-Supporting context is resolved with:
-
-```text
-dim_campaign_df
-dim_product_df
-dim_site_df
-dim_category_df
-```
-
-The RAG path explains definitions and data-model knowledge.
-
-The SQL analytics path returns actual metrics or detail records.
+The knowledge path explains definitions. The analytics path returns counts, conversion rates or a summary. Detail requests for `reserved_not_ordered` can return up to 100 matching rows with `fuser_id_hash`. The response excludes raw `fuser_id` values.

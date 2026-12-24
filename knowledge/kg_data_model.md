@@ -16,7 +16,7 @@ This document describes the core warehouse tables used by the Reservation Analyt
 
 ## 1. `dm_reservation_subject_df`
 
-**Grain:** User × Campaign × Product × Country.
+**Grain:** One row per User × Campaign × Product × Site in each daily snapshot. The site is represented by `fcountry_code`.
 
 | Field | Type | Description |
 |---|---|---|
@@ -27,22 +27,26 @@ This document describes the core warehouse tables used by the Reservation Analyt
 | `fuser_id_hash` | STRING | Hashed user identifier used in analytics outputs and detail responses |
 | `fcampaign_id` | STRING | Campaign ID |
 | `fproduct_id` | STRING | Product ID |
-| `fcountry_code` | STRING | Country/site code, Business site / market code, e.g. SG, TW, HK, DE |
+| `fcountry_code` | STRING | Site or market code, e.g. SG, TW, HK, DE |
 | `freserve_flag` | BIGINT | `1=Reserved, 0=Not reserved` |
-| `forder_flag` | BIGINT | `1=Ordered, 0=Not ordered` |
+| `forder_flag` | BIGINT | `1=Qualifying order after reservation within the launch window, 0=No qualifying order` |
 | `ftag_reserved_not_paid` | BIGINT | `1=Reserved but not ordered, 0=Otherwise` |
 | `freservation_time` | STRING | Reservation time |
 | `forder_time` | STRING | Order time |
 | `fcreate_time` | STRING | Source record creation time |
 | `fmodify_time` | STRING | Source record modification time |
 
-### Sample
+### Illustrative sample
 
 | fuser_id | fuser_id_hash | fcampaign_id | fproduct_id | fcountry_code | freserve_flag | forder_flag |
 |---|---|---|---|---|---:|---:|
-| `U001` | `HASH_U001` | `CMP001` | `P001` | `DE` | 1 | 1 |
-| `U002` | `HASH_U002` | `CMP001` | `P001` | `DE` | 1 | 0 |
-| `U003` | `HASH_U003` | `CMP002` | `P001` | `SG` | 1 | 0 |
+| `U01` | `HASH_U01` | `CMP001` | `P001` | `DE` | 1 | 1 |
+| `U02` | `HASH_U02` | `CMP001` | `P001` | `DE` | 1 | 0 |
+| `U03` | `HASH_U03` | `CMP002` | `P001` | `SG` | 1 | 0 |
+| `U04` | `HASH_U04` | `CMP003` | `T007` | `DE` | 1 | 1 |
+| `U05` | `HASH_U05` | `CMP001` | `P001` | `DE` | 0 | 0 |
+
+These five rows illustrate the April 30, 2026 snapshot. Only U01 and U02 reserved within the selected scope of CMP001, P001 and DE. Only U01 converted. The sample rate is 50%. Always resolve live names and IDs against the configured dimensions.
 
 **Output rule:** detail-level analytics should return `fuser_id_hash`, not raw `fuser_id`.
 
@@ -50,7 +54,7 @@ This document describes the core warehouse tables used by the Reservation Analyt
 
 ## 2. `dim_campaign_df`
 
-**Grain:** one row per Campaign × Product × Country instance.
+**Grain:** One row per campaign, product and site per snapshot.
 
 | Field | Type | Description |
 |---|---|---|
@@ -62,19 +66,19 @@ This document describes the core warehouse tables used by the Reservation Analyt
 | `fcampaign_name` | STRING | Campaign name |
 | `fcampaign_type` | STRING | Campaign type |
 | `fproduct_id` | STRING | Product ID |
-| `fcountry_code` | STRING | Country/site code, Business site / market code, e.g. SG, TW, HK, DE |
+| `fcountry_code` | STRING | Site or market code, e.g. SG, TW, HK, DE |
 | `fstart_time` | STRING | Campaign start time |
 | `fend_time` | STRING | Campaign end time |
 | `fcampaign_status` | BIGINT | `0=Planned, 1=Active, 2=Ended` |
 | `fcreate_time` | STRING | Source record creation time |
 | `fmodify_time` | STRING | Source record modification time |
 
-### Sample
+### Illustrative sample
 
 | fcampaign_id | fcampaign_group_id | fcampaign_name | fproduct_id | fcountry_code | fcampaign_status |
 |---|---|---|---|---|---:|
-| `CMP001` | `CG001` | Mi 17 Launch | `P001` | `DE` | 2 |
-| `CMP002` | `CG001` | Mi 17 Launch | `P001` | `SG` | 2 |
+| `CMP001` | `CG001` | April Fan Festival | `P001` | `DE` | 2 |
+| `CMP002` | `CG001` | April Fan Festival | `P001` | `SG` | 2 |
 
 ---
 
@@ -96,11 +100,11 @@ This document describes the core warehouse tables used by the Reservation Analyt
 | `fcreate_time` | STRING | Source record creation time |
 | `fmodify_time` | STRING | Source record modification time |
 
-### Sample
+### Illustrative sample
 
 | fproduct_id | fproduct_name | fcategory_lv1_id | fcategory_lv2_id | fcategory_lv3_id |
 |---|---|---|---|---|
-| `P001` | Phone Mi 17 Pro | `C01` | `C0101` | `C010101` |
+| `P001` | Mi Phone 17 | `C01` | `C0101` | `C010101` |
 
 ---
 
@@ -122,7 +126,7 @@ This document describes the core warehouse tables used by the Reservation Analyt
 | `fcreate_time` | STRING | Source record creation time |
 | `fmodify_time` | STRING | Source record modification time |
 
-### Sample
+### Illustrative sample
 
 | fcategory_lv1_name | fcategory_lv2_name | fcategory_lv3_name |
 |---|---|---|
@@ -139,7 +143,7 @@ This document describes the core warehouse tables used by the Reservation Analyt
 | `fdate` | STRING | Partition field |
 | `fetl_time` | STRING | ETL processing time |
 | `fid` | BIGINT | Source-system technical ID |
-| `fcountry_code` | STRING | Country/site code, Business site / market code, e.g. SG, TW, HK, DE |
+| `fcountry_code` | STRING | Site or market code, e.g. SG, TW, HK, DE |
 | `fcountry_name` | STRING | Country/site name |
 | `fregion_code` | STRING | Business region code |
 | `fregion_name` | STRING | Business region name |
@@ -149,7 +153,7 @@ This document describes the core warehouse tables used by the Reservation Analyt
 | `fcreate_time` | STRING | Source record creation time |
 | `fmodify_time` | STRING | Source record modification time |
 
-### Sample
+### Illustrative sample
 
 | fcountry_code | fcountry_name | fregion_code | fregion_name |
 |---|---|---|---|
@@ -172,12 +176,6 @@ dim_product_df
     └── category IDs ──→ dim_category_df
 ```
 
-The analytics path resolves an unambiguous:
+The analytics path resolves a campaign and site, with a product filter when supplied, before running the metric query. The category dimension describes the product hierarchy.
 
-```text
-Campaign + Product + Country
-```
-
-before running analytics SQL against `dm_reservation_subject_df`.
-
-Detail-level results return `fuser_id_hash`; raw `fuser_id` is not exposed.
+Detail responses expose only hashed user identifiers.

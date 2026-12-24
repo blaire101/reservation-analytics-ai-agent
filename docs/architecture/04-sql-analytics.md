@@ -1,16 +1,7 @@
-# Controlled SQL Analytics — Simplified
+# Selecting an approved query
 
-```text
-LLM Structured Business Plan
-  ↓
-Stable IDs? → exact validation
-Names?      → governed lookup only when needed
-  ↓
-Ambiguous?  → return candidate IDs; user retries with one ID
-  ↓
-Allowlisted metric / controlled SQL
-  ↓
-QueryBackend → Reservation Data Mart
-```
+[![The application checks the metric and builds SQL with verified IDs.](04-sql-analytics.png)](04-sql-analytics.svg)
 
-The LLM interprets the request. Application code owns ID validation, name resolution, metric definitions, SQL templates, and output rules.
+The application verifies IDs and the metric before it builds SQL.
+
+[Read the walkthrough](../03_SQL_ANALYTICS.md) · [All diagrams](README.md)

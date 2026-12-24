@@ -16,8 +16,8 @@ class ResolutionResult(BaseModel):
         resolved:
             Exactly one governed context was found and controlled SQL may run.
         clarification:
-            Multiple governed candidates matched; the caller should ask for a
-            stable ID or more specific wording.
+            Ask for a stable ID when several candidates match or recent
+            alternatives are available for an unknown campaign name.
         not_found:
             No governed entity matched the request.
     """

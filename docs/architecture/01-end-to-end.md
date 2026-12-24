@@ -1,18 +1,7 @@
-# End-to-End Architecture — Simplified
+# AI agent for reservation analytics
 
-```text
-User / Feishu
-  ↓
-FastAPI
-  ↓
-LLM Structured Business Plan
-  ↓
-LangGraph Router
-  ├─ Knowledge → RAG → FAISS → Grounded Answer
-  └─ Analytics → Validate / Resolve → Controlled SQL → QueryBackend → Data Mart → Answer
-```
+[![Operations staff ask the enterprise chatbot about campaign definitions and results.](01-end-to-end.png)](01-end-to-end.svg)
 
-Resolution rule:
-- stable ID → exact validation
-- natural-language name → resolve only when needed
-- ambiguous → return governed choices; never guess
+The enterprise chatbot is the user interface. The AI agent handles knowledge and analytics questions.
+
+[Read the walkthrough](../PROJECT_STORY.md) · [All diagrams](README.md)

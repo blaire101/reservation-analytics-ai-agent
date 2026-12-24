@@ -1,11 +1,6 @@
-# Code Guide
+# Code reading guide
 
-The main Python files are intentionally written in a **learning-friendly style**.
-Important functions include:
-
-- a detailed docstring explaining purpose, inputs, outputs, and flow;
-- short inline comments before important steps;
-- explicit separation between LLM interpretation and deterministic application logic.
+Start with the [module map](06_CODE_WALKTHROUGH.md). Follow [the API entry point](../app/main.py) to the workflow, then trace each path separately.
 
 ## Recommended reading order
 
