@@ -1,5 +1,7 @@
 # AI agent for reservation analytics
 
+> This repository contains a rewritten version of the original project. Sensitive details have been removed or anonymized.
+
 The operations team reviewed product reservation campaigns. They had to look up metric definitions and often submitted tickets to the data team for ad hoc campaign analysis. The AI agent lets them get definitions and results directly through the enterprise chatbot.
 
 [![Operations staff ask the enterprise chatbot about campaign definitions and results.](docs/architecture/01-end-to-end.png)](docs/architecture/01-end-to-end.svg)
