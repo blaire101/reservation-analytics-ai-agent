@@ -13,7 +13,7 @@ The operations team reviewed product reservation campaigns. They had to look up 
 | Question | How the agent answers |
 |---|---|
 | How do we define conversion? | **Knowledge.** Retrieve the definition from the Markdown knowledge base. A qualifying order follows the reservation and falls within the campaign’s launch window. |
-| What was the Mi Phone 17 conversion rate in Germany for CMP001? | **Analytics.** Check the filters, resolve names to IDs and run approved SQL. In the presentation, 183 of 1,248 people who reserved placed a qualifying order, giving **14.66%**. |
+| What was the Mi Phone 17 conversion rate in Germany for CMP001? | **Analytics.** Check the filters, resolve names to IDs and run approved SQL. In the presentation, 1,815 of 8,642 people who reserved placed a qualifying order, giving **21.00%**. |
 
 ## From question to answer
 
@@ -30,8 +30,8 @@ The final presentation uses illustrative data. The repository ships a smaller SQ
 
 | Source | Campaign and product | Reserved | Ordered | Conversion |
 |---|---|---:|---:|---:|
-| Slide 8, five example rows | April Fan Festival · Mi Phone 17 | 2 | 1 | 50.00% |
-| Slides 3 and 8, full example | April Fan Festival · Mi Phone 17 | 1,248 | 183 | 14.66% |
+| Slide 8, five example rows | Mi 17 Launch Campaign · Mi Phone 17 | 2 | 1 | 50.00% |
+| Slides 3 and 8, full example | Mi 17 Launch Campaign · Mi Phone 17 | 8,642 | 1,815 | 21.00% |
 | [Local CSV data](sample_data/) | Mi 17 Launch · Phone Mi 17 Pro | 8 | 5 | 62.50% |
 
 The [warehouse design](docs/03_SQL_ANALYTICS.md) uses one row per user, campaign, product and site in each daily snapshot. The local data represents the site with `fcountry_code`. Use the same snapshot and filters when comparing results.

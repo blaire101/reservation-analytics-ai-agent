@@ -12,6 +12,6 @@ I built an AI agent and connected it to the enterprise chatbot. The team could a
 
 **What counts as a conversion?** The knowledge path retrieves the business rule. A user must order the same product on the same site after reserving it and within the campaign’s launch window.
 
-**What was the rate?** The analytics path checks the April Fan Festival, Mi Phone 17 and Germany. In the full example, 183 distinct people converted out of 1,248 who reserved. The rate was **14.66%**.
+**What was the rate?** The analytics path checks the Mi 17 Launch Campaign, Mi Phone 17 and Germany. In the full example, 1,815 distinct people converted out of 8,642 who reserved. The rate was **21.00%**.
 
 M Company is an alias. The names and figures illustrate the workflow. [Compare the example with the local dataset](../README.md#check-the-numbers).

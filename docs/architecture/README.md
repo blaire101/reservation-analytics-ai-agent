@@ -59,9 +59,9 @@ The warehouse matches user, product, site and time before building the daily sna
 
 ## 08 · Verifying the conversion rate
 
-[![The sample gives 50%. The full illustrative snapshot gives 14.66%.](08-conversion.png)](08-conversion.svg)
+[![The sample gives 50%. The full illustrative snapshot gives 21.00%.](08-conversion.png)](08-conversion.svg)
 
-The sample gives 50%. The full illustrative snapshot gives 14.66%.
+The sample gives 50%. The full illustrative snapshot gives 21.00%.
 
 ## 09 · Python modules
 

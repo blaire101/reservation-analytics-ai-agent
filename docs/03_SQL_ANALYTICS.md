@@ -4,7 +4,7 @@
 
 [![The application checks the metric and builds SQL with verified IDs.](architecture/04-sql-analytics.png)](architecture/04-sql-analytics.svg)
 
-The presentation asks how many people in Germany reserved the Mi Phone 17 during the April Fan Festival. [Entity resolution](05_ENTITY_RESOLUTION.md) confirms the scope as `DE`, `P001` and `CMP001`.
+The presentation asks how many people in Germany reserved the Mi Phone 17 during the Mi 17 Launch Campaign. [Entity resolution](05_ENTITY_RESOLUTION.md) confirms the scope as `DE`, `P001` and `CMP001`.
 
 [AnalyticsService](../app/analytics/service.py) checks the [metric registry](../app/analytics/metrics/registry.py). The [SQL builders](../app/analytics/metrics/reservation.py) use verified IDs. The query backend returns counts and Python formats the requested result.
 
@@ -25,10 +25,10 @@ The agent queries the prepared flags in `dm_reservation_subject_df`. The upstrea
 
 ## Verify the result
 
-[![The sample gives 50%. The full illustrative snapshot gives 14.66%.](architecture/08-conversion.png)](architecture/08-conversion.svg)
+[![The sample gives 50%. The full illustrative snapshot gives 21.00%.](architecture/08-conversion.png)](architecture/08-conversion.svg)
 
 - **Five sample rows.** U01 and U02 match the filters and reserved. Only U01 ordered, so the sample rate is 1/2 = **50%**.
-- **Full example for April 30, 2026.** 183 of 1,248 people converted, giving **14.66%**.
+- **Full example for April 30, 2026.** 1,815 of 8,642 people converted, giving **21.00%**.
 - **No reservations.** The reference SQL uses `NULLIF` and returns `NULL`. The Python service displays **0.00%**.
 
 ### Reproduce the SQLite example

@@ -24,7 +24,7 @@ The legacy field name `ftag_reserved_not_paid` means reserved without a qualifyi
 
 Divide the number of distinct reserved users who placed a qualifying order by the number of distinct reserved users. Multiply by 100 to express the result as a percentage.
 
-The presentation illustrates the formula with 183 converted users out of 1,248 reserved users, or 14.66%. These are illustrative figures. For a campaign result, query the data mart.
+The presentation illustrates the formula with 1,815 converted users out of 8,642 reserved users, or 21.00%. These are illustrative figures. For a campaign result, query the data mart.
 
 If nobody reserved, the rate is undefined. The reference SQL returns NULL. The Python service displays 0.00% for this case.
 

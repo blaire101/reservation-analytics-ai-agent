@@ -17,6 +17,6 @@ If the name lookup fails, both product and market must already be verified. The 
 
 Remote backends use the UTC date. The bundled SQLite demo uses the latest campaign snapshot date so the example remains reproducible. Try an unknown campaign name with `P001` and `DE`, then repeat the question with the chosen ID and the same filters.
 
-For the slide example, April Fan Festival maps to **CMP001**, Mi Phone 17 to **P001** and Germany to **DE**. The [local demo](../README.md#check-the-numbers) uses different names for those IDs.
+For the slide example, Mi 17 Launch Campaign maps to **CMP001**, Mi Phone 17 to **P001** and Germany to **DE**. The [local demo](../README.md#check-the-numbers) uses different names for those IDs.
 
 Dimension lookups can execute SQL during resolution. The metric query waits until the campaign is unambiguous and the metric is approved.
